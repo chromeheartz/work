@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>taeutaro</title>
+
+    <!-- meta tag pack -->
+    <link rel="icon" href="http://www.taeutaro.com/images/favi.png" />
+    <meta
+      property="og:image"
+      content="http://www.taeutaro.com/images/bibi-open.png"
+    />
+    <meta property="og:title" content="bibi's portfolio site" />
+    <meta
+      property="og:description"
+      content="taeutaro bibiportfolio barnesquiat barnesport"
+    />
+
+    <!-- fontawesome -->
+    <script
+      src="https://kit.fontawesome.com/ffafa8fa83.js"
+      crossorigin="anonymous"
+    ></script>
+
+    <link rel="stylesheet" href="http://taeutaro.com/css/reset.css" />
+    <link rel="stylesheet" href="http://taeutaro.com/css/skin.css" />
+    <link rel="stylesheet" href="http://taeutaro.com/css/index.css" />
+
+    <style>
+      .intro_wrap {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: black;
+        z-index: 9999;
+        overflow: hidden;
+      }
+
+      .intro_wrap p {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        display: flex;
+        justify-content: center;
+      }
+
+      .intro_wrap .text span {
+        display: block;
+        font-weight: 400;
+        font-size: 48px;
+        color: white;
+        opacity: 1;
+        transition: all 0.7s ease;
+        letter-spacing: 0.03em;
+        max-width: 2em;
+        white-space: nowrap;
+        font-family: "Montserrat", sans-serif;
+      }
+
+      .intro_wrap .text span.spaced {
+        padding-left: 0.5em;
+      }
+
+      .intro_wrap .text.hidden span.ghost {
+        opacity: 0;
+        max-width: 0;
+      }
+
+      .intro_wrap .text span.hidden {
+        opacity: 0;
+        max-width: 0;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- <div class="intro_wrap">
+        <p class="text text1">
+            <span>B</span>
+            <span>I</span>
+            <span>B</span>
+            <span class="ghost">I</span>
+            <span class="ghost">B</span>
+            <span class="ghost">O</span>
+            <span class="ghost">Y</span>
+            <span class="hidden">I</span>
+            <span class="hidden">'s</span>
+            <span class="hidden spaced">P</span>
+            <span class="hidden">O</span>
+            <span class="hidden">R</span>
+            <span class="hidden">T</span>
+            <span class="hidden">F</span>
+            <span class="hidden">O</span>
+            <span class="hidden">L</span>
+            <span class="hidden">I</span>
+            <span class="hidden">O</span>
+        </p>
+    </div> -->
+
+    <div id="body-wrap" class="dim">
+      <header class="active">
+        <div class="w1720 header-wrap">
+          <h1 class="logo">
+            <a href="http://taeutaro.com"></a>
+          </h1>
+          <div class="menu-btn hidden">
+            <span>메뉴바1</span>
+            <span>메뉴바2</span>
+          </div>
+        </div>
+        <!-- nav -->
+        <nav class="overlay">
+          <div class="nav-bg"></div>
+
+          <div class="nav-menu">
+            <ul>
+              <li><a href="http://taeutaro.com/index.html">HOME</a></li>
+              <li><a href="http://taeutaro.com/main.html">MAIN</a></li>
+              <li><a href="http://taeutaro.com/work.html">WORKS</a></li>
+            </ul>
+          </div>
+
+          <div class="w1720 nav-end">
+            <div class="nav-copy-icons">
+              <ul class="nav-icons">
+                <li class="phone">
+                  <a href="tel:010-6609-0588">
+                    <i class="fa fa-phone" aria-hidden="true"></i>
+                  </a>
+                </li>
+                <li class="email">
+                  <a href="mailto:barnesquiat@gmail.com">
+                    <i class="fa fa-envelope-open" aria-hidden="true"></i>
+                  </a>
+                </li>
+                <li class="insta">
+                  <a
+                    href="https://www.instagram.com/barnesquiat/"
+                    target="_blank"
+                  >
+                    <i class="fa fa-instagram" aria-hidden="true"></i>
+                  </a>
+                </li>
+              </ul>
+              <p class="copyright">Coryright ⓒ All right reserved by bibi</p>
+            </div>
+          </div>
+        </nav>
+      </header>
+
+      <div id="contents-wrap">
+        <h2 id="clock">00:00:00</h2>
+        <form id="login-form" class="hidden">
+          <input
+            required
+            max-length="15"
+            type="text"
+            placeholder="please enter your name or nickname"
+          />
+          <input type="submit" value="log in" />
+        </form>
+        <h1 id="greeting" class="hidden"></h1>
+        <h2 id="greeting-sub" class="hidden">
+          WELCOME TO MY <br /><span>PORTFOLIO</span>
+        </h2>
+        <div id="btn-wrap" class="hidden">
+          <a href="http://taeutaro.com/main.html">VIEW MORE</a>
+        </div>
+      </div>
+
+      <div class="circle-wrap">
+        <i>
+          <img src="http://taeutaro.com/images/bibi-circle.png" />
+        </i>
+      </div>
+    </div>
+
+    <!-- background js -->
+    <script src="./js/background.js"></script>
+    <!-- current clock -->
+    <script src="./js/currentclock.js"></script>
+    <!-- login -->
+    <script src="./js/login.js"></script>
+    <!-- skin css -->
+    <script src="./js/skin.js"></script>
+    <!-- JQ -->
+    <script
+      src="https://code.jquery.com/jquery-3.6.0.min.js"
+      integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4="
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- <script>
+        $(function () {
+            var text1 = $(".text1");
+            let set_ani = setTimeout(function tick() {
+                if (!text1.hasClass("hidden")) {
+                    text1.addClass("hidden");
+                } else {
+                    if (text1.find('span').hasClass("hidden")) {
+                        text1.find('span').removeClass("hidden");
+                        set_ani = setTimeout(tick, 1300); // (*)
+                    } else {
+                        // $('.intro_wrap').delay(1000).fadeOut('slow', function () {
+                        // 	window.location.href = "./main.html";
+                        // });
+                        $('.intro_wrap').delay(1000).fadeOut('slow', function () {
+                            $('.intro_wrap').hide();
+                        });
+                        return;
+                    }
+                }
+                set_ani = setTimeout(tick, 500); // (*)
+            }, 1300);
+        });
+    </script> -->
+  </body>
+</html>

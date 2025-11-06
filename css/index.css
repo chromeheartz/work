@@ -1,0 +1,31 @@
+@charset 'utf-8';
+
+/* cursor: url(../img/cursor.png),default;  */
+body{ width : 100vw; height : 100vh; overflow : hidden;}
+.hidden{display : none;}
+
+@keyframes circle-ani{
+	100%{transform : rotate(360deg);}
+}
+
+
+#body-wrap{width : 100%; height : 100%; background-color : rgba(0,0,0,0.2); transition : all 1s ease;}
+#body-wrap.dim{background-color : rgba(0,0,0,1);}
+
+#contents-wrap{position : absolute; top : 50%; left : 50%; transform : translate(-50%,-50%); text-align : center; width : 100%;}
+#contents-wrap #clock{font-size : 90px; color :white; margin-bottom : 40px;}
+#contents-wrap #login-form{width : 600px; margin : 0 auto;}
+#contents-wrap #login-form input[type=text]{background-color : transparent; width : 100%; height : 65px; font-size : 28px; border: none; border-bottom : 2px solid white; transition : all 0.3s ease; color : white; text-align : center; font-family: 'Montserrat', sans-serif;}
+#contents-wrap #login-form input[type=text]::placeholder{color : white; text-align : center; font-family: 'Montserrat', sans-serif;}
+#contents-wrap #login-form input[type=text]:focus{outline : none; border-bottom : 4px solid white;}
+#contents-wrap #login-form input[type=submit]{opacity : 0; visibility: hidden; display : none;}
+#contents-wrap #greeting{color : white; font-size : 4vw; font-family: 'Montserrat', sans-serif; margin-bottom : 10px;}
+#contents-wrap #greeting-sub{color : white; font-size : 4vw; font-family: 'Montserrat', sans-serif; font-weight : 700; margin-bottom : 20px;}
+#contents-wrap #greeting-sub span{-webkit-text-stroke: 1px white; font-weight : 900;color : transparent; font-family: 'Poppins', sans-serif; font-size : 6vw;}
+#contents-wrap #btn-wrap{display : flex; justify-content : center;}
+#contents-wrap #btn-wrap.hidden{display : none;}
+#contents-wrap #btn-wrap a{display : block; padding : 15px 20px; border : 1px solid white; font-size : 18px; color : white; font-family: 'Montserrat', sans-serif; cursor : pointer; transition : all 0.3s ease;}
+#contents-wrap #btn-wrap a:hover{color : black; background-color : white; }
+
+.circle-wrap{position : absolute; bottom : 70px; right : 70px;}
+.circle-wrap i{display : block; width : 250px; animation : circle-ani 10s linear infinite;}

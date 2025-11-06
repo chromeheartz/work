@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>SVG</title>
+    <style>
+        @keyframes eye-ball-ani {
+            0% {
+                transform: translateX(-20px);
+            }
+
+            100% {
+                transform: translateX(20px);
+            }
+        }
+
+        @keyframes eye-ani {
+            80% {
+                transform: scaleY(1);
+            }
+
+            90% {
+                transform: scaleY(0.01);
+            }
+
+            100% {
+                transform: scaleY(0.01);
+            }
+        }
+
+        /* 진한것을 돌리는 느낌을 주기위해 */
+        @keyframes ell-ani {
+            0% {
+                stroke-dashoffset: -713;
+            }
+
+            50% {
+                stroke-dashoffset: 0;
+            }
+
+            100% {
+                stroke-dashoffset: 713;
+            }
+        }
+
+        @keyframes rotate-ani-1 {
+
+        100% {
+            transform: rotate3D(0, 1, 0, 360deg);
+            }
+
+        }
+        @keyframes rotate-ani-2 {
+
+        100% {
+            transform: rotate3D(2, 1.22, 0, 360deg);
+            }
+
+        }
+        @keyframes rotate-ani-3 {
+
+        100% {
+            transform: rotate3D(-2, 1.22, 0, 360deg);
+            }
+
+        }
+        
+
+        .react-mon {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            width: 200px;
+            height: 200px;
+            margin: auto;
+        }
+
+        .eye {
+            transform-origin: 50% 50%;
+            animation: eye-ani 2s alternate linear infinite;
+        }
+
+        .eye-ball {
+            animation: eye-ball-ani 1s alternate linear infinite;
+        }
+
+        .cls-1 {
+            fill: none;
+            stroke: #61dafb;
+            stroke-width: 15px;
+            opacity : 0.3;
+        }
+        .cls-eff{
+            opacity : 1;
+            stroke-dasharray : 713;
+            stroke-dashoffset: -713;
+            animation : ell-ani 0.7s infinite ease-in-out;
+        }
+        .cls-eff-2{
+            animation-delay : 0.1s;
+        }
+        .cls-eff-3{
+            animation-delay : 0.2s;
+        }
+        .ells{
+            transform-origin : 50% 50%;
+        }
+        .ells-1{
+            animation : rotate-ani-1 5s linear infinite;   
+        }
+        .ells-2{
+            animation : rotate-ani-2 5s linear infinite;   
+        }
+        .ells-3{
+            animation : rotate-ani-3 5s linear infinite;   
+        }
+    </style>
+</head>
+
+<body>
+    <svg class="react-mon" viewBox="0 0 327 291.84">
+        <defs>
+            <mask id="eye-mask">
+                <ellipse class="eye" cx="163.5" cy="145.92" rx="28" ry="14" fill="#fff" />
+            </mask>
+        </defs>
+
+        <g class="ells ells-1">
+            <ellipse class="cls-1" cx="163.5" cy="145.92" rx="156" ry="60" />
+            <ellipse class="cls-1 cls-eff cls-eff-1" cx="163.5" cy="145.92" rx="156" ry="60" />
+        </g>
+
+        <g class="ells ells-2">
+            <ellipse class="cls-1" cx="384" cy="384" rx="156" ry="60"
+                transform="matrix(.5 -.87 .87 .5 -361.05 286.47)" />
+            <ellipse class="cls-1 cls-eff cls-eff-2" cx="384" cy="384" rx="156" ry="60"
+                transform="matrix(.5 -.87 .87 .5 -361.05 286.47)" />
+        </g>
+
+        <g class="ells ells-3">
+            <ellipse class="cls-1" cx="384" cy="384" rx="60" ry="156" transform="rotate(-30 -170.504 676.413)" />
+            <ellipse class="cls-1 cls-eff cls-eff-3" cx="384" cy="384" rx="60" ry="156"
+                transform="rotate(-30 -170.504 676.413)" />
+        </g>
+
+        <circle cx="163.5" cy="145.92" r="31" fill="#61dafb" />
+        <ellipse class="eye" cx="163.5" cy="145.92" rx="28" ry="14" fill="#fff" />
+        <g mask="url(#eye-mask)">
+            <circle class="eye-ball" cx="163.5" cy="145.92" r="13" fill="#333" />
+        </g>
+    </svg>
+
+    <!--
+        눈밖으로 나가면 안되니 흰자부분을 동공부분에 mask를 씌울것이다.
+        카피를 해서 mask영역에 쓰는이유는
+        디자인적으로도 필요하고 마스크영역으로도 쓰기 때문에
+        eye-ball에 mask를 적용해야하니 g로 묶는다.
+
+        eye에 눈을감는 애니메이션을 만들었는데 마스크영역이 제대로 안되어있어서
+        눈만감고 눈동자는 떠있는것으로보인다.
+        마스크영역은 그대로 카피해서 붙여놓았기 때문에 마스크영역에도 eye클래스를 넣어준다 
+        같이 깜빡거릴수있도록
+
+        최종본은 
+        연한선은 가만히있고 진한선이 계속 움직이는것인데
+        그 애기는 dash array, offset을 이용하는것은 진한것만해야하고
+        연한것은 그자리 그대로 남아있어야한다, 
+        그얘기는 2개씩 썼다는 것.
+        eff라는 클래스가있는것이 진한것.
+
+
+    @keyframes rotate-ani-1 {
+      100% {
+        transform: rotate3D(0, 1, 0, 360deg);
+      }
+    }
+    @keyframes rotate-ani-2 {
+      100% {
+        transform: rotate3D(2, 1.22, 0, 360deg);
+      }
+    }
+    @keyframes rotate-ani-3 {
+      100% {
+        transform: rotate3D(-2, 1.22, 0, 360deg);
+      }
+    }
+
+        rotate3D에 나오는 3가지는 x,y,z축의 비율이다
+        첫번째것 같은경우는 y로만 간것이다. 360도 한바퀴돈것
+        두번째는 오른쪽 대각선 위쪽
+        세번째는 부호가 반대여서 왼쪽 대각선위쪽
+
+        rotate3D라는것은 3차원공간에서 좌표의 비율이고
+        좌표의 비율로 나오는 축을 기준으로 회전을 시키는것이다.
+        z축으로는 앞으로나오게되는데 지금은 필요없어서 사용하지않은것이다.
+
+    -->
+
+    <script>
+        /*
+            전역변수 사용을 방지하기위해 괄호로 즉시실행함수를 넣어주었다.
+            targetPos 은 마우스를 향해서 가속도가 붙으면서 나아가는데
+            마우스가 정지한 위치를 잡아주는것이다.
+
+            이 기술구현에서의 포인트는 0.05를 넣어주면서
+            현재 거리에 계속 곱해주면서 감속되는것을 표현한것이다.
+        */
+    (() => {
+        const reactMonElem = document.querySelector('.react-mon');
+        const targetPos = { x: 0, y: 0 };
+        const easeValue = 0.05;
+        const reactMonInfo = {
+            x: 0,
+            y: 0
+        };
+        
+        window.addEventListener('mousemove', (e) => {
+            // 가운데 정렬을 하기위해 현재 마우스위치에서 브라우저의 절반만큼 빼주었다는것은
+            // 몬스터의 디폴트 위치였다는것.
+            //e.clientX,e.clientY를 하면 브라우저의 좌표이기 때문에 안맞게된다.
+            targetPos.x = e.clientX - innerWidth * 0.5;
+            targetPos.y = e.clientY - innerHeight * 0.5;
+        });
+
+        // 내가지금 가야할 위치 targetPos
+        // reactMonInfo.x는 현재위치
+        let dx;
+        let dy;
+        function render() {
+            // 목표위치 - 현재위치를 해서 거리를 계산을하고
+            // easeValue 가속도를 결정하는 수
+            // 현재 두지점 사이의 거리에다가 0.05를 붙혀주고 그것으로 계산된값을 현재위치에 더해주는것이다.
+            dx = targetPos.x - reactMonInfo.x;
+            dy = targetPos.y - reactMonInfo.y;
+            reactMonInfo.x = reactMonInfo.x + dx * easeValue;
+            reactMonInfo.y = reactMonInfo.y + dy * easeValue;
+            reactMonElem.style.transform = `translate3d(${reactMonInfo.x}px, ${reactMonInfo.y}px, 0px)`;
+            requestAnimationFrame(render);
+        }
+
+        render();
+    })();
+    </script>
+</body>
+
+</html>

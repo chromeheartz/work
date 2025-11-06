@@ -1,0 +1,268 @@
+@charset 'utf-8';
+
+.w1720 {
+  max-width: 1720px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+header {
+  position: fixed;
+  background: transparent;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  transition: all var(--animation-duration) linear;
+  z-index: 999;
+  opacity: 0;
+  visibility: hidden;
+}
+
+header.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+header .header-wrap {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 101;
+  border-bottom: 1px solid transparent;
+  transition: all var(--animation-duration) linear;
+  padding: 50px 0 20px;
+}
+
+header .header-wrap .logo {
+  z-index: 101;
+  transition: all var(--animation-duration) linear;
+}
+
+header .header-wrap .logo a {
+  display: block;
+  width: 77px;
+  height: 31px;
+  background: url(http://taeutaro.com/images/bibi_logo.png) no-repeat 50% center /
+    cover;
+  text-indent: -9999px;
+  transition: all var(--animation-duration) linear;
+}
+
+header .header-wrap .menu-btn {
+  z-index: 101;
+  position: relative;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+}
+
+header .header-wrap .menu-btn span {
+  display: block;
+  text-indent: -9999px;
+  width: 30px;
+  height: 3px;
+  background-color: var(--color-white);
+  position: absolute;
+  right: 0;
+  transition: all var(--animation-duration) linear;
+}
+header .header-wrap .menu-btn span:nth-child(1) {
+  top: 9px;
+  transition: var(--lateanimation-duration) linear;
+}
+header .header-wrap .menu-btn span:nth-child(2) {
+  top: 21px;
+  width: 20px;
+  transition: all var(--animation-duration) linear;
+}
+
+header .overlay {
+  transition: all var(--animation-duration) ease-in-out;
+  opacity: 0;
+  visibility: hidden;
+}
+
+header .overlay .nav-bg {
+  background: rgba(0, 0, 0, 0.9);
+  width: 100%;
+  height: 100%;
+  z-index: 100;
+  position: fixed;
+  top: 0;
+  left: 0;
+  transition: all var(--animation-duration) linear;
+}
+
+header .overlay .nav-menu {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 101;
+}
+
+header .overlay .nav-menu ul li:not(:last-child) {
+  margin-bottom: 2.5rem;
+}
+
+header .overlay .nav-menu ul li a {
+  position: relative;
+  font-size: 4vw;
+  font-family: var(--font-mont);
+  font-weight: var(--weight-extra-bold);
+  color: white;
+  transition: all var(--animation-duration);
+}
+
+header .overlay .nav-menu ul li a::after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-white);
+  transition: all var(--animation-duration) linear;
+  position: absolute;
+  left: 50%;
+  bottom: -20px;
+  transform: translateX(-50%);
+}
+
+header .overlay .nav-menu ul li a:hover::after {
+  width: 100%;
+}
+
+header .overlay .nav-end {
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  z-index: 101;
+}
+
+header .overlay .nav-end .nav-icons {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.8em;
+}
+
+header .overlay .nav-end .nav-icons li {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  border: 1px solid var(--color-white);
+}
+header .overlay .nav-end .nav-icons li:not(:last-child) {
+  margin-right: 10px;
+}
+
+header .overlay .nav-end .nav-icons li a {
+  font-size: 1.2rem;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+header .overlay .nav-end .nav-icons li.insta a {
+  font-size: 1.4rem;
+}
+header .overlay .nav-end .nav-icons li.kakao i {
+  display: flex;
+  align-items: center;
+}
+
+header .overlay .nav-end .nav-icons li.kakao i img {
+  width: 16px;
+}
+
+header .overlay .nav-end .copyright {
+  font-size: 1.1rem;
+  font-family: var(--font-mont);
+  color: var(--color-white);
+}
+
+/* on */
+
+header .header-wrap.on {
+  border-bottom: 1px solid rgba(223, 223, 223, 0.34);
+}
+
+header .header-wrap.on .logo {
+  opacity: 1;
+  visibility: visible;
+}
+
+header .header-wrap .menu-btn.on span:nth-child(1) {
+  top: 50%;
+  transform: translateY(-50%) rotate(405deg);
+}
+
+header .header-wrap .menu-btn.on span:nth-child(2) {
+  top: 50%;
+  transform: translateY(-50%) rotate(-45deg);
+  width: 30px;
+}
+
+header .overlay.on {
+  opacity: 1;
+  visibility: visible;
+}
+
+header .overlay.on .nav-bg {
+  opacity: 1;
+}
+
+/* header color set */
+
+#show-scene-0 header .menu-btn span {
+  background-color: var(--color-black);
+}
+#show-scene-1 header .menu-btn span {
+  background-color: var(--color-white);
+}
+#show-scene-2 header .menu-btn span {
+  background-color: var(--color-black);
+}
+#show-scene-3 header .menu-btn span {
+  background-color: var(--color-white);
+}
+
+/* header logo color set */
+#show-scene-0 header .header-wrap .logo a {
+  background-image: url(http://taeutaro.com/images/bibi_logo_dark.png);
+}
+#show-scene-1 header .header-wrap .logo a {
+  background-image: url(http://taeutaro.com/images/bibi_logo.png);
+}
+#show-scene-2 header .header-wrap .logo a {
+  background-image: url(http://taeutaro.com/images/bibi_logo_dark.png);
+}
+#show-scene-3 header .header-wrap .logo a {
+  background-image: url(http://taeutaro.com/images/bibi_logo.png);
+}
+
+/* header on color set */
+header .menu-btn.on span {
+  background-color: var(--color-white) !important;
+}
+header .header-wrap.on .logo a {
+  background-image: url(http://taeutaro.com/images/bibi_logo.png) !important;
+}
+
+@media all and (max-width: 1720px) {
+  .w1720 {
+    padding: 0 20px;
+  }
+
+  header .header-wrap {
+    padding: 50px 20px 20px;
+  }
+}
